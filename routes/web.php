@@ -3,7 +3,7 @@
 //only non-commented code that works without the generative login, since you should also be able to
 //visit without that, but I might need it later
 
-use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\FortuneCookiesController;
 
 //route
 
@@ -20,9 +20,11 @@ use Illuminate\Support\Facades\Route;
 //    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 //});
 
-Route::view('/', 'home')->name('home');
+use App\Http\Controllers\HomeController;
 
-Route::get('/about', [AboutUsController::class, 'index'])->name('about');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/fortune-cookies', [FortuneCookiesController::class, 'index'])->name('fortune-cookies');
 
 Route::view('/contact', 'contact')->name('contact');
 
