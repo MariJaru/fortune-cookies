@@ -16,7 +16,7 @@
     </style>
 </head>
 <body class="bg-[#f6efe9]">
-@include('partials.navigation')
+@include('layouts.navigation')
 
 <main>
     {{ $slot }}
