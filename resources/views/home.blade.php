@@ -8,6 +8,8 @@
             <h1>Welcome to Tasty Fortune!</h1>
         @endguest
     </header>
+
+    {{--Maybe add cards/backgrounds for some of these things and add starry background--}}
     <section class="text-2xl text-center px-32">
         <p>On this website you can discover your fate with our delicious fortune cookies!
             You can choose from multiple different categories to see {{ $fortuneCookieCount }}
@@ -19,7 +21,7 @@
     <section class="flex flex-row gap-6 justify-center py-20">
         <x-navLink href="{{route('fortune-cookies')}}" :active="request()->routeIs('fortune-cookies')"
                    hoverBackground activeBackground class="rounded-lg bg-white p-2">
-            Open fortune cookies
+            Open Fortune Cookies
         </x-navLink>
         @guest
             <x-navLink href="{{route('login')}}" :active="request()->routeIs('login')" hoverBackground
