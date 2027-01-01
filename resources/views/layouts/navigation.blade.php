@@ -46,10 +46,13 @@
                         Profile
                     </x-navLink>
 
-                    <form method="POST" action="{{route('logout')}}">
-                        @csrf
-                        <button type="submit">Log out</button>
-                    </form>
+                    <x-navLink href="{{route('profile.edit')}}" :active="request()->routeIs('profile.*')"
+                               hoverBackground activeBackground>
+                        <form method="POST" action="{{route('logout')}}">
+                            @csrf
+                            <button type="submit">Log out</button>
+                        </form>
+                    </x-navLink>
                 @endauth
 
                 @guest
@@ -65,7 +68,6 @@
                     </x-navLink>
                 @endguest
             </div>
-
         </div>
     </div>
 </nav>
