@@ -9,13 +9,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        nav > a {
-            color: mediumpurple;
-        }
-    </style>
 </head>
-<body class="bg-[#f6efe9]">
+<body class="bg-[#B1947C]">
 @include('layouts.navigation')
 
 <main>

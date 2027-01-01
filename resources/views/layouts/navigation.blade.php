@@ -1,36 +1,38 @@
 {{--custom navigation and Laravel navigation combined--}}
-<nav class="bg-white border-b border-gray-100">
+<nav class="bg-white sticky top-0 z-50 border-b-2 border-gray-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="flex justify-between items-center h-16">
 
             {{-- Left: Logo and company name --}}
-            <div class="flex items-center gap-3">
-                <a href="{{ route('home') }}">
+            <div>
+                <x-navLink href="{{ route('home') }}" :active="request()->routeIs('home')"
+                           class="flex flex-row items-center gap-3 text-lg">
                     <img src="{{asset('images/tasty_fortune_logo.png')}}" alt="Tasty Fortune logo" class="h-10 w-auto">
-                </a>
-
-                <x-navLink href="{{ route('home') }}" :active="request()->routeIs('home')">
                     Tasty Fortune
                 </x-navLink>
             </div>
 
             {{-- Middle: Main navigation --}}
             <div class="flex items-center gap-6">
-                <x-navLink href="{{route('fortune-cookies')}}" :active="request()->routeIs('fortune-cookies')">
+                <x-navLink href="{{route('fortune-cookies')}}" :active="request()->routeIs('fortune-cookies')"
+                           hoverBackground activeBackground>
                     Fortune Cookies
                 </x-navLink>
 
-                <x-navLink href="{{route('contact')}}" :active="request()->routeIs('contact')">
+                <x-navLink href="{{route('contact')}}" :active="request()->routeIs('contact')" hoverBackground
+                           activeBackground>
                     Contact us
                 </x-navLink>
 
                 @auth
-                    <x-navLink href="{{route('history')}}" :active="request()->routeIs('history')">
+                    <x-navLink href="{{route('history')}}" :active="request()->routeIs('history')" hoverBackground
+                               activeBackground>
                         History
                     </x-navLink>
 
-                    <x-navLink href="{{route('favorites')}}" :active="request()->routeIs('favorites')">
+                    <x-navLink href="{{route('favorites')}}" :active="request()->routeIs('favorites')" hoverBackground
+                               activeBackground>
                         Favorites
                     </x-navLink>
                 @endauth
@@ -39,7 +41,8 @@
             {{-- Right: Account navigation --}}
             <div class="flex items-center gap-4">
                 @auth
-                    <x-navLink href="{{route('profile.edit')}}" :active="request()->routeIs('profile.*')">
+                    <x-navLink href="{{route('profile.edit')}}" :active="request()->routeIs('profile.*')"
+                               hoverBackground activeBackground>
                         Profile
                     </x-navLink>
 
@@ -50,11 +53,14 @@
                 @endauth
 
                 @guest
-                    <x-navLink href="{{route('login')}}" :active="request()->routeIs('login')">
+                    <x-navLink href="{{route('login')}}" :active="request()->routeIs('login')" hoverBackground
+                               activeBackground>
                         Login
                     </x-navLink>
 
-                    <x-navLink href="{{route('register')}}" :active="request()->routeIs('register')">
+                    <x-navLink href="{{route('register')}}" :active="request()->routeIs('register')" hoverBackground
+                               activeBackground
+                               class="rounded-lg bg-yellow-100 p-2">
                         Register
                     </x-navLink>
                 @endguest
