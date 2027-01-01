@@ -1,9 +1,14 @@
 <x-layout title="Contact Us">
     {{--might be fun to put a starry background that gives fortune vibes--}}
-    <header class="text-center py-20 bg-white border-b-2 border-b-purple-500">
-        <h1 class="text-4xl">Contact</h1>
+    <header
+        class="text-center py-20 bg-cover bg-center border-b-2 border-b-purple-500 text-white"
+        style="background-image: url('{{ asset('images/starry_background.jpg') }}');">
+        <h1 class="text-4xl"
+            style="text-shadow: 2px 2px 2px black, -2px 2px 2px black, -2px -2px 2px black, 2px -2px 2px black;">
+            Contact</h1>
         <br>
-        <p>You can get in touch with us here. Please feel free to ask any questions you may have using this form,
+        <p style="text-shadow: 2px 2px 2px black, -2px 2px 2px black, -2px -2px 2px black, 2px -2px 2px black;">
+            You can get in touch with us here. Please feel free to ask any questions you may have using this form,
             and we will do our best to provide you with the best possible assistance.</p>
     </header>
 
