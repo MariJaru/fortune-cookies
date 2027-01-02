@@ -16,10 +16,77 @@
     </header>
 
     <section>
-        <p>Filter on categories</p>
-        <button>Love</button>
-        <button>Friendship</button>
-        <button>Motivation</button>
-        <button>Random</button>
+
+        <form action="{{ route('fortune-cookies.index') }}" method="GET"
+              id="cookie-filter"
+              class="card mb-8 p-4 sm:p-5">
+
+            <div class="flex flex-col gap-4">
+
+                {{--Category and creator filters--}}
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+
+                    {{--Category--}}
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label for="category" class="text-sm font-semibold">
+                            Category
+                        </label>
+
+                        <select name="category" id="category" class="form-control">
+                            <option value="">Random (all categories)</option>
+
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ request('category') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{--Creator--}}
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label for="user" class="text-sm font-semibold">
+                            Created by
+                        </label>
+
+                        <select name="user" id="user" class="form-control">
+                            <option value="">Everyone</option>
+
+                            @foreach ($users as $user)
+                                <option value="{{ $user->id }}"
+                                    {{ request('user') == $user->id ? 'selected' : '' }}>
+                                    {{ $user->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                </div>
+
+                {{--Search bar and submit button--}}
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+
+                    <label for="search" class="sr-only">
+                        Search fortune cookies
+                    </label>
+
+                    <div class="relative flex-1">
+                        <input type="text"
+                               name="search"
+                               id="search"
+                               value="{{ request('search') }}"
+                               class="form-control w-full"
+                               placeholder="Search fortune cookies...">
+                    </div>
+
+                    <button type="submit" class="rounded-lg bg-yellow-100 p-2 shrink-0">
+                        Find cookies!
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        {{--Gonna make a grid with cookie images etc. here...--}}
     </section>
 </x-layout>

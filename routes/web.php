@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Pages available to everyone
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/fortune-cookies', [FortuneCookiesController::class, 'index'])->name('fortune-cookies');
+Route::get('/fortune-cookies', [FortuneCookiesController::class, 'index'])->name('fortune-cookies.index');
 
 Route::view('/contact', 'contact')->name('contact');
 

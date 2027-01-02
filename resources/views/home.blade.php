@@ -20,8 +20,8 @@
 
     <section class="flex flex-row gap-6 justify-center py-20">
         <x-navLink href="{{route('fortune-cookies')}}" :active="request()->routeIs('fortune-cookies')"
-                   hoverBackground activeBackground class="rounded-lg bg-white p-2">
-            Open Fortune Cookies
+                   hoverBackground activeBackground class="rounded-lg bg-yellow-100 p-2">
+            Open Fortune Cookies ->
         </x-navLink>
         @guest
             <x-navLink href="{{route('login')}}" :active="request()->routeIs('login')" hoverBackground
