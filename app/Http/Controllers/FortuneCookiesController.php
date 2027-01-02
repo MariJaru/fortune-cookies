@@ -26,12 +26,12 @@ class FortuneCookiesController extends Controller
             $query->where('category_id', request('category'));
         }
 
-        // Filter by creator
+        // Filter by creator, maybe I should remove this later...
         if (request('user')) {
             $query->where('user_id', request('user'));
         }
 
-        // Search by creator's name
+        // Search by creator's name -> and also categories (if I have time and it's not too hard)?
         if (request('search')) {
             $query->whereHas('user', function ($q) {
                 $q->where('name', 'LIKE', '%' . request('search') . '%');

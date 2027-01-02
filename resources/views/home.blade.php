@@ -19,7 +19,7 @@
     </section>
 
     <section class="flex flex-row gap-6 justify-center py-20">
-        <x-navLink href="{{route('fortune-cookies')}}" :active="request()->routeIs('fortune-cookies')"
+        <x-navLink href="{{route('fortune-cookies.index')}}" :active="request()->routeIs('fortune-cookies')"
                    hoverBackground activeBackground class="rounded-lg bg-yellow-100 p-2">
             Open Fortune Cookies ->
         </x-navLink>

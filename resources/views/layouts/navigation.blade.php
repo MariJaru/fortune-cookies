@@ -15,7 +15,8 @@
 
             {{-- Middle: Main navigation --}}
             <div class="flex items-center gap-6">
-                <x-navLink href="{{route('fortune-cookies.index')}}" :active="request()->routeIs('fortune-cookies')"
+                <x-navLink href="{{route('fortune-cookies.index')}}"
+                           :active="request()->routeIs('fortune-cookies.index')"
                            hoverBackground activeBackground>
                     Fortune Cookies
                 </x-navLink>
